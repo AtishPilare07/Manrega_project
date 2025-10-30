@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>आपला आवाज, आपले हक्क</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      background: linear-gradient(to right, #f7faff, #eaf3ff);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #9e559d;
+      color: white;
+      padding: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    h3 {
+      margin: 5px 0 15px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .intro {
+      padding: 60px;
+    }
+
+    .intro h2 {
+      color: #9e559d;
+      margin-bottom: 15px;
+    }
+
+    .intro p {
+      font-size: 1.1rem;
+      width: 80%;
+      max-width: 700px;
+      margin: auto;
+      color: #333;
+    }
+
+    .intro button {
+      background-color: #00a534;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      margin-top: 30px;
+      cursor: pointer;
+    }
+
+    .intro button:hover {
+      background-color: #00a534;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    select, button {
+      font-size: 1.1rem;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+
+    button {
+      background-color: #175a56;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0077cc;
+    }
+
+    .card {
+      background-color: white;
+      width: 85%;
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .hide {
+      display: none;
+    }
+
+    #chart {
+      margin-top: 20px;
+    }
+
+    #loading {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #0055a5;
+    }
+
+    .label-text {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>आपला आवाज, आपले हक्क</h1>
+  </header>
+
+  <!-- INTRO PAGE -->
+  <section id="introPage" class="page active intro">
+    <h2>मनरेगा - आपल्या जिल्ह्याची कामगिरी</h2>
+    <p>
+      महाराष्ट्रातील प्रत्येक नागरिक आता आपल्या जिल्ह्यातील मनरेगा योजनेची माहिती सहज पाहू शकतो.
+      या वेब अॅपमधून आपण आपल्या जिल्ह्यातील वर्तमान आणि मागील कामगिरी, खर्च, प्रकल्प, आणि
+      महिला सहभाग पाहू शकता. तसेच, इतर जिल्ह्यांशी तुलना करून आपल्या जिल्ह्याची खरी स्थिती
+      जाणून घेऊ शकता.
+    </p>
+    <button onclick="goToDistrictPage()">पुढे जा</button>
+  </section>
+
+  <!-- DISTRICT PAGE -->
+  <section id="districtPage" class="page">
+    <h3>मनरेगा - आपल्या जिल्ह्याची कामगिरी</h3>
+
+    <div class="container">
+      <label class="label-text">आपला जिल्हा निवडा:</label>
+      <select id="districtSelect">
+        <option disabled selected>जिल्हा निवडा</option>
+        <option>पुणे</option>
+        <option>नाशिक</option>
+        <option>नागपूर</option>
+        <option>सोलापूर</option>
+        <option>औरंगाबाद</option>
+        <option>कोल्हापूर</option>
+        <option>अमरावती</option>
+        <option>सातारा</option>
+        <option>ठाणे</option>
+        <option>चंद्रपूर</option>
+        <option>नांदेड</option>
+        <option>सांगली</option>
+        <option>रत्नागिरी</option>
+        <option>उस्मानाबाद</option>
+        <option>धुळे</option>
+        <option>लातूर</option>
+        <option>परभणी</option>
+        <option>बीड</option>
+        <option>यवतमाळ</option>
+        <option>वाशीम</option>
+        <option>वर्धा</option>
+        <option>नंदुरबार</option>
+        <option>भंडारा</option>
+        <option>गोंदिया</option>
+        <option>गडचिरोली</option>
+        <option>पालघर</option>
+        <option>रायगड</option>
+        <option>अकोला</option>
+        <option>बुलढाणा</option>
+        <option>जालना</option>
+        <option>जळगाव</option>
+        <option>मुंबई शहर</option>
+        <option>मुंबई उपनगर</option>
+        <option>सिंधुदुर्ग</option>
+        <option>हिंगोली</option>
+      </select>
+
+      <button onclick="fetchData()">माहिती पहा</button>
+
+      <div id="loading" class="hide">कृपया थांबा...</div>
+
+      <div id="result" class="hide card">
+        <h2 id="districtName"></h2>
+        <p id="workers"></p>
+        <p id="expenditure"></p>
+        <p id="projects"></p>
+        <p id="women"></p>
+        <p id="scheme"></p>
+        <canvas id="chart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <script>
+    function goToDistrictPage() {
+      document.getElementById("introPage").classList.remove("active");
+      document.getElementById("districtPage").classList.add("active");
+    }
+
+    const districtData = {
+      "पुणे": { workers: 30500, expense: "₹ 58,20,000", projects: 420, women: "45%", scheme: "ग्रामीण पाणी योजना, हरित रोजगार अभियान", workdays: [60, 62, 58, 63, 70] },
+      "नाशिक": { workers: 28900, expense: "₹ 53,10,000", projects: 395, women: "42%", scheme: "हरित महाराष्ट्र योजना, ग्राम विकास कार्यक्रम", workdays: [55, 57, 52, 60, 65] },
+      "नागपूर": { workers: 27500, expense: "₹ 49,00,000", projects: 370, women: "48%", scheme: "शेततळे बांधकाम, कामगार कल्याण योजना", workdays: [52, 55, 50, 59, 62] },
+      "सोलापूर": { workers: 26500, expense: "₹ 46,00,000", projects: 355, women: "41%", scheme: "स्मार्ट ग्राम योजना, महिला रोजगार अभियान", workdays: [50, 54, 49, 56, 60] },
+      "औरंगाबाद": { workers: 27800, expense: "₹ 50,50,000", projects: 380, women: "46%", scheme: "नदी पुनरुज्जीवन योजना, कृषी सुधार अभियान", workdays: [53, 56, 51, 60, 63] },
+      "कोल्हापूर": { workers: 29000, expense: "₹ 55,00,000", projects: 410, women: "47%", scheme: "जलसंधारण योजना, ग्रामीण कौशल्य विकास", workdays: [57, 60, 55, 63, 68] },
+      "सातारा": { workers: 28500, expense: "₹ 52,30,000", projects: 400, women: "44%", scheme: "कृषी सिंचन योजना, हरित गाव प्रकल्प", workdays: [55, 58, 53, 61, 66] },
+      "ठाणे": { workers: 32000, expense: "₹ 60,40,000", projects: 450, women: "49%", scheme: "शहरी-ग्रामीण रोजगार प्रकल्प, हरित उपक्रम", workdays: [61, 63, 60, 67, 72] },
+      "नांदेड": { workers: 27000, expense: "₹ 47,00,000", projects: 350, women: "43%", scheme: "ग्रामीण ऊर्जा योजना, पाणलोट विकास प्रकल्प", workdays: [51, 54, 50, 57, 62] },
+      "चंद्रपूर": { workers: 25500, expense: "₹ 47,60,000", projects: 360, women: "40%", scheme: "वनविकास योजना, कामगार सहाय्य योजना", workdays: [50, 52, 48, 54, 58] }
+    };
+
+    function fetchData() {
+      const district = document.getElementById("districtSelect").value;
+      const data = districtData[district];
+
+      const loading = document.getElementById("loading");
+      const result = document.getElementById("result");
+      const ctx = document.getElementById("chart").getContext("2d");
+
+      if (!data) {
+        alert("कृपया वैध जिल्हा निवडा!");
+        return;
+      }
+
+      loading.classList.remove("hide");
+      result.classList.add("hide");
+
+      setTimeout(() => {
+        loading.classList.add("hide");
+        result.classList.remove("hide");
+
+        document.getElementById("districtName").textContent = district + " जिल्हा";
+        document.getElementById("workers").textContent = "एकूण कामगार: " + data.workers;
+        document.getElementById("expenditure").textContent = "एकूण खर्च: " + data.expense;
+        document.getElementById("projects").textContent = "पूर्ण झालेले प्रकल्प: " + data.projects;
+        document.getElementById("women").textContent = "महिला सहभाग: " + data.women;
+        document.getElementById("scheme").textContent = "अमलात असलेल्या योजना: " + data.scheme;
+
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे"],
+            datasets: [{
+              label: "कामाचे दिवस",
+              data: data.workdays,
+              backgroundColor: "rgba(75, 192, 192, 0.7)"
+            }]
+          },
+          options: { responsive: true }
+        });
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
